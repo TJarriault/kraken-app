@@ -1,7 +1,7 @@
 import { Pool } from 'pg';
 import { drizzle } from 'drizzle-orm/node-postgres';
-import * as schema from './schema.js';
-import type { AppConfig } from '../config.js';
+import * as schema from './schema.ts';
+import type { AppConfig } from '../config.ts';
 
 export function createDatabase(config: AppConfig) {
   const pool = new Pool({

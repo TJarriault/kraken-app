@@ -1,23 +1,32 @@
 import { config as loadDotenv } from 'dotenv';
 import { sql } from 'drizzle-orm';
 import { resolve } from 'node:path';
-import { loadConfig } from './config.js';
-import { createDatabase } from './db/connection.js';
-import { migrateDatabase } from './db/migrate.js';
-import { createApp } from './app.js';
-import { SecretRepository } from './security/secret-repository.js';
+import { loadConfig } from './config.ts';
+import { createDatabase } from './db/connection.ts';
+import { migrateDatabase } from './db/migrate.ts';
+import { createApp } from './app.ts';
+import { SecretRepository } from './security/secret-repository.ts';
+import { GeminiAnalyzer } from './analysis/gemini.ts';
+import { PostgresNewsFeedRepository } from './news/repository.ts';
 
 loadDotenv({ path: resolve(import.meta.dirname, '../../.env') });
 
 async function start(): Promise<void> {
   const config = loadConfig();
   const { db, pool } = createDatabase(config);
+  const secretRepository = new SecretRepository(db, config.encryptionKey);
+  const newsFeedRepository = new PostgresNewsFeedRepository(db);
   const app = await createApp({
     config,
     checkDatabase: async () => {
       await db.execute(sql`select 1`);
     },
-    secretRepository: new SecretRepository(db, config.encryptionKey),
+    secretRepository,
+    newsFeedRepository,
+    checkGeminiConnection: async (model) => {
+      const analyzer = new GeminiAnalyzer({ model, secrets: secretRepository });
+      await analyzer.checkConnection();
+    },
   });
 
   app.addHook('onClose', async () => {

@@ -32,6 +32,7 @@ Les skills dans `skills/` apportent des regles de domaine aux agents corresponda
 
 ## Regles communes
 
+- Avant chaque mise a jour du depot, charger le skill [`architecture-readme-maintenance`](../.github/skills/architecture-readme-maintenance/SKILL.md), puis appliquer son protocole complet [`05-documentation-architecture`](skills/05-documentation-architecture/SKILL.md), y compris pour les modifications de code/tests/configuration. Il impose une revue de securite a chaque execution et le maintien du README, des schemas Mermaid et de la matrice de flux.
 - Lire l'ADR et le fichier TASK concerne avant de modifier le code. Respecter les decisions deja validees.
 - Travailler dans le depot present, reutiliser ses conventions et limiter chaque phase a son perimetre.
 - Ne jamais exposer ni journaliser de secret. Ne jamais creer de droit Kraken de retrait ou de marge.

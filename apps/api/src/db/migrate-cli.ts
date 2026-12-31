@@ -1,9 +1,9 @@
 import { config as loadDotenv } from 'dotenv';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadConfig } from '../config.js';
-import { createDatabase } from './connection.js';
-import { migrateDatabase } from './migrate.js';
+import { loadConfig } from '../config.ts';
+import { createDatabase } from './connection.ts';
+import { migrateDatabase } from './migrate.ts';
 
 loadDotenv({ path: resolve(fileURLToPath(new URL('../../../.env', import.meta.url))) });
 

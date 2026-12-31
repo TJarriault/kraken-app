@@ -6,7 +6,7 @@ Fournir un adaptateur testable pour les donnees Kraken necessaires au portefeuil
 
 ## Travaux
 
-- Lire balance, ticker, OHLC, AssetPairs, ordres ouverts/clos et trades necessaires au PnL.
+- Lire balance, ticker, OHLC, Assets/AssetPairs, ordres ouverts/clos et trades necessaires au PnL.
 - Normaliser codes d'actifs/paires et reponses en types internes; supporter pagination, limites de debit et erreurs.
 - Conserver provenance/horodatages et distinguer erreur de service, auth, donnees absentes et reponse invalide.
 - Ajouter un client simule et fixtures representant formats/precisions/ordres partielles.

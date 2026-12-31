@@ -1,18 +1,21 @@
 import { eq } from 'drizzle-orm';
 import type { SecretName, SecretStatus } from '@kraken/shared';
 import { secretNames } from '@kraken/shared';
-import type { AppConfig } from '../config.js';
-import type { createDatabase } from '../db/connection.js';
-import { storedSecrets } from '../db/schema.js';
-import { decryptSecret, encryptSecret } from './secrets.js';
+import type { AppConfig } from '../config.ts';
+import type { createDatabase } from '../db/connection.ts';
+import { storedSecrets } from '../db/schema.ts';
+import { decryptSecret, encryptSecret } from './secrets.ts';
 
 type Database = ReturnType<typeof createDatabase>['db'];
 
 export class SecretRepository {
-  constructor(
-    private readonly db: Database,
-    private readonly encryptionKey: AppConfig['encryptionKey'],
-  ) {}
+  private readonly db: Database;
+  private readonly encryptionKey: AppConfig['encryptionKey'];
+
+  constructor(db: Database, encryptionKey: AppConfig['encryptionKey']) {
+    this.db = db;
+    this.encryptionKey = encryptionKey;
+  }
 
   async save(name: SecretName, value: string): Promise<void> {
     const encrypted = encryptSecret(value, this.encryptionKey);

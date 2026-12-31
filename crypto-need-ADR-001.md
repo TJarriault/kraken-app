@@ -1,6 +1,7 @@
 # Document Central d'Exigences & PRD — Assistant de Trading Crypto Semi-Automatisé (Kraken + Gemini)
 
-**Version :** 1.4  
+**Version :** 1.5
+
 **Statut :** Cadrage validé (prêt pour décomposition technique / Backlog)  
 **Mode d'exécution :** *Human-in-the-Loop* (validation humaine obligatoire avant tout ordre)  
 **Plateforme cible :** Kraken (Spot uniquement, sans effet de levier)  
@@ -92,16 +93,17 @@ Un worker / job planifié tourne à intervalle régulier (rythme quotidien confi
 ```json
 {
   "asset": "BTC",
-  "action": "BUY",
+  "action": "HOLD",
   "market_trend": "BULLISH",
-  "confidence_score": 74,
-  "suggested_eur_amount": 150.0,
-  "target_price_eur": 82500.0,
-  "rationale": "Explication pédagogique du signal technique et du contexte.",
-  "challenge_and_risks": "Analyse critique (avocat du diable) et scénarios de risque.",
-  "news_sentiment": "POSITIVE"
+  "confidence_score": 62,
+  "suggested_eur_amount": null,
+  "target_price_eur": null,
+  "rationale": "Les signaux ne confirment pas une opportunité.",
+  "challenge_and_risks": "Les donnees disponibles peuvent etre incompletes.",
+  "news_sentiment": "NEUTRAL"
 }
 ```
+   * `action` vaut `BUY`, `SELL` ou `HOLD`. Pour `HOLD`, les montants et le prix cible sont obligatoirement `null` et aucune recommandation n'est creee. Pour `BUY` ou `SELL`, ils sont positifs et controles par les garde-fous deterministes. Une collecte de nouvelles indisponible ou sans article recent rend l'analyse incomplete; elle ne doit pas etre transformee en sentiment neutre.
 5. **Garde-fous déterministes & Création de recommandation**
    * Le LLM ne passe jamais d'ordre directement. Le backend valide les contraintes de solde, de plafond et de confiance avant de créer la fiche `EN_ATTENTE` avec `expire_at = now + N minutes`.
 
@@ -129,7 +131,7 @@ Un worker / job planifié tourne à intervalle régulier (rythme quotidien confi
 * **NFR-04 — Canaux de validation :** Portail Web en V1 ; architecture découpée (`NotificationAdapter`) pour permettre l'ajout futur d'un bot WhatsApp (ou Telegram) sans refonte du moteur.
 * **NFR-05 — Auditabilité :** Chaque exécution du worker et chaque décision utilisateur sont journalisées en base de données.
 * **NFR-06 — Isolation du Paper Trading :** Les soldes, ordres et résultats simulés sont toujours identifiés comme simulés et isolés des données Kraken réelles. Une simulation ne peut appeler aucun endpoint de création d'ordre ni modifier une recommandation comme si elle avait été validée réellement.
-* **NFR-07 — Déploiement local conteneurisé :** L'interface, l'API/worker et PostgreSQL doivent être conteneurisés et déployables dans Minikube. La base utilise un volume persistant; les secrets ne sont pas versionnés dans les manifests. Le service n'est pas exposé publiquement par défaut et les procédures de déploiement, mise à jour, sauvegarde et restauration sont documentées.
+* **NFR-07 — Déploiement local conteneurisé :** L'interface, l'API/worker et PostgreSQL doivent être conteneurisés, déployés et exécutés dans le cluster Minikube local (pas uniquement construits comme images). La base utilise un volume persistant; les secrets ne sont pas versionnés dans les manifests. Le service n'est pas exposé publiquement par défaut et les procédures de déploiement, mise à jour, sauvegarde et restauration sont documentées.
 * **NFR-08 — Installations isolées dans des conteneurs :** Les dépendances et outils nécessaires au développement, aux tests et à la construction sont installés dans des images/conteneurs dédiés. Aucun `npm install`, `npm ci` ou installation d'outil ne doit être exécuté directement sur l'environnement hôte de développement.
 
 ---
