@@ -1,0 +1,51 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-kraken}
+      POSTGRES_USER: ${DB_USER:-kraken}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api-dev:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: development
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      DB_HOST: postgres
+      APP_ALLOWED_ORIGIN: http://127.0.0.1:5173
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./apps/api/src:/workspace/apps/api/src
+      - ./packages/shared/src:/workspace/packages/shared/src
+
+  web-dev:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      target: development
+    environment:
+      API_PROXY_TARGET: http://api-dev:3000
+    depends_on:
+      - api-dev
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - ./apps/web/src:/workspace/apps/web/src
+      - ./apps/web/index.html:/workspace/apps/web/index.html
+      - ./apps/web/vite.config.ts:/workspace/apps/web/vite.config.ts
+      - ./packages/shared/src:/workspace/packages/shared/src
+
+volumes:
+  postgres_data:

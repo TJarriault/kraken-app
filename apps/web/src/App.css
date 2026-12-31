@@ -1,0 +1,170 @@
+#root {
+  min-height: 100vh;
+}
+
+.page {
+  width: min(100% - 2rem, 760px);
+  margin: 0 auto;
+  padding: 3rem 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.mode-badge {
+  flex: 0 0 auto;
+  border: 1px solid #a7f3d0;
+  border-radius: 999px;
+  padding: 0.4rem 0.75rem;
+  color: #065f46;
+  background: #ecfdf5;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.panel {
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  background: #fff;
+  box-shadow: 0 16px 40px rgb(15 23 42 / 6%);
+}
+
+.description,
+.disclaimer {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.form {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1.25rem;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+input,
+select {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.55rem;
+  padding: 0.7rem 0.8rem;
+  color: #0f172a;
+  background: white;
+  font: inherit;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+button {
+  width: fit-content;
+  border: 0;
+  border-radius: 0.55rem;
+  padding: 0.7rem 1rem;
+  color: white;
+  background: #1d4ed8;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1e40af;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+button.secondary {
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  background: white;
+}
+
+.secret-list {
+  margin-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.secret-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0.8rem 0;
+}
+
+.configured {
+  color: #047857;
+  font-weight: 650;
+}
+
+.missing {
+  color: #64748b;
+}
+
+.notice {
+  margin: 1rem 0 0;
+  color: #047857;
+}
+
+.error {
+  margin: 1rem 0 0;
+  color: #b91c1c;
+}
+
+.disclaimer {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 520px) {
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

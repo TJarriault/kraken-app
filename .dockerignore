@@ -1,0 +1,9 @@
+.git
+.env
+.env.*
+!.env.example
+**/node_modules
+**/dist
+**/coverage
+deploy/minikube/secrets.env
+*.tsbuildinfo

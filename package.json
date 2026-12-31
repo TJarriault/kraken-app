@@ -1,0 +1,34 @@
+{
+  "name": "kraken-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspace @kraken/shared && npm run build --workspace @kraken/api && npm run build --workspace @kraken/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run build --workspace @kraken/shared && npm run typecheck --workspace @kraken/api && npm run typecheck --workspace @kraken/web",
+    "dev:api": "npm run build --workspace @kraken/shared && npm run dev --workspace @kraken/api",
+    "dev:web": "npm run dev --workspace @kraken/web",
+    "db:generate": "drizzle-kit generate --config apps/api/drizzle.config.ts",
+    "db:migrate": "npm run build --workspace @kraken/shared && npm run build --workspace @kraken/api && node apps/api/dist/db/migrate-cli.js",
+    "password:hash": "node scripts/hash-password.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TJarriault/kraken-app.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/TJarriault/kraken-app/issues"
+  },
+  "homepage": "https://github.com/TJarriault/kraken-app#readme",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}
